@@ -84,7 +84,7 @@
             width: 100%;
             padding: 12px 16px;
             text-align: center;
-            font: 400 15px 'Inter', sans-serif;
+            font: 400 16px 'Inter', sans-serif; /* 16px+ stops iPhone auto-zoom on focus */
             border: 1px solid var(--line);
             border-radius: 6px;
             background: #fff;
@@ -248,7 +248,7 @@
             border: 1px solid var(--line);
             border-radius: 6px;
             background: #fff;
-            font: 400 14px 'Inter', sans-serif;
+            font: 400 16px 'Inter', sans-serif; /* 16px+ stops iPhone auto-zoom on focus */
             color: var(--ink);
         }
         .search input::placeholder { color: var(--ink-soft); }
@@ -545,6 +545,22 @@
             margin: 0 auto 14px;
         }
 
+        /* ── Contact ───────────────────────────────── */
+        .contact {
+            margin-top: 18px;
+            font-size: 13px;
+            color: var(--ink-soft);
+            text-align: center;
+        }
+        .contact a {
+            color: var(--green-dk);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .contact a:hover { color: var(--green); }
+        .contact i { margin-right: 4px; }
+
         /* ── Responsive ────────────────────────────── */
         @media (max-width: 640px) {
             .wrap { padding: 12px 12px 32px; }
@@ -588,6 +604,9 @@
                 <div id="merror"></div>
                 <p class="hint" id="loading-hint">Loading directory data...</p>
             </form>
+            <p class="contact">
+                Questions? Email <a href="mailto:zcoffill@chcc.com?subject=Wine%20Locker%20Question">Zachary Coffill</a>
+            </p>
         </div>
     </div>
 
@@ -633,6 +652,12 @@
 
         <div class="meta" id="meta"></div>
         <div id="content"></div>
+
+        <p class="contact">
+            <i class="fas fa-envelope"></i>
+            Want a bottle pulled or have a question? Email
+            <a id="contact-link" href="mailto:zcoffill@chcc.com?subject=Wine%20Locker%20Request">Zachary Coffill</a>
+        </p>
     </div>
 
 </div>
@@ -774,6 +799,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const name = lockerEntry['Sheet Name'] || 'Unknown';
         mNameEl.textContent = name;
         mSubEl.textContent  = 'Wine Locker';
+        document.getElementById('contact-link').href =
+            'mailto:zcoffill@chcc.com?subject=' + encodeURIComponent('Wine Locker Request - ' + name);
         mStatsEl.innerHTML  = '';
         contentEl.innerHTML = '<div class="loading"><div class="loader"></div><p>Loading inventory…</p></div>';
         metaEl.innerHTML    = '';

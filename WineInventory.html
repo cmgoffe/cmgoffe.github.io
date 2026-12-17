@@ -4,30 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wine Society Lockers</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
+        /* Colors from the CHCC Design System (brand standards). Old names kept so the rules below still work. */
         :root {
-            --green:      #0A6B3A;
-            --green-dk:   #06522C;
-            --green-soft: #E7F0EA;
-            --green-band: #F2F7F3;
+            --evergreen:   #006937;
+            --alpine-red:  #e31937;
+            --rock-granite:#3a3a3a;
+            --sandstone:   #d8cfc4;
+            --snowcap:     #f5f7f6;
+            --tree-bark:   #653a2b;
+            --prussian:    #1f2639;
+            --aspen-gold:  #c9a227;
+            --sage:        #8a9a5b;
 
-            --cherry:    #C4213B;
-            --cherry-dk: #8B1828;
+            --green:      var(--evergreen);
+            --green-dk:   var(--evergreen);
+            --green-soft: var(--snowcap);
+            --green-band: var(--snowcap);
 
-            --ink:      #222;
-            --ink-soft: #6B6B6B;
+            --cherry:    var(--alpine-red);
+            --cherry-dk: var(--alpine-red);
+
+            --ink:      var(--rock-granite);
+            --ink-soft: #5f5f5f;   /* rock-granite tint for secondary text, 6.4:1 on white */
             --paper:    #FFFFFF;
-            --bg:       #FAFAFA;
-            --line:     #E4E4E4;
-            --line-soft:#EFEFEF;
+            --bg:       var(--snowcap);
+            --line:     var(--sandstone);
+            --line-soft:#e8e2da;   /* lighter sandstone for row dividers */
+
+            --font-sans:  "Montserrat", Arial, sans-serif;
+            --font-serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         html, body { background: var(--bg); }
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: var(--font-sans);
             color: var(--ink);
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
@@ -67,7 +80,7 @@
             color: var(--green); font-size: 24px;
         }
         .landing-card h1 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--font-serif);
             font-weight: 600;
             font-size: 28px;
             color: var(--green-dk);
@@ -84,7 +97,7 @@
             width: 100%;
             padding: 12px 16px;
             text-align: center;
-            font: 400 16px 'Inter', sans-serif; /* 16px+ stops iPhone auto-zoom on focus */
+            font: 400 16px var(--font-sans); /* 16px+ stops iPhone auto-zoom on focus */
             border: 1px solid var(--line);
             border-radius: 6px;
             background: #fff;
@@ -102,7 +115,7 @@
             border-radius: 6px;
             background: var(--green);
             color: #fff;
-            font: 600 14px 'Inter', sans-serif;
+            font: 600 14px var(--font-sans);
             letter-spacing: 0.03em;
             cursor: pointer;
             transition: background 0.15s;
@@ -181,7 +194,7 @@
             gap: 12px; margin-bottom: 10px;
         }
         .hdr-title h2 {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--font-serif);
             font-weight: 600;
             font-size: 26px;
             line-height: 1.1;
@@ -201,7 +214,7 @@
             color: #fff;
             padding: 7px 13px;
             border-radius: 4px;
-            font: 500 12px 'Inter', sans-serif;
+            font: 500 12px var(--font-sans);
             cursor: pointer;
             white-space: nowrap;
             display: inline-flex; align-items: center; gap: 6px;
@@ -248,7 +261,7 @@
             border: 1px solid var(--line);
             border-radius: 6px;
             background: #fff;
-            font: 400 16px 'Inter', sans-serif; /* 16px+ stops iPhone auto-zoom on focus */
+            font: 400 16px var(--font-sans); /* 16px+ stops iPhone auto-zoom on focus */
             color: var(--ink);
         }
         .search input::placeholder { color: var(--ink-soft); }
@@ -291,7 +304,7 @@
             flex: 1; border: none; background: transparent;
             padding: 8px 6px;
             border-radius: 4px;
-            font: 600 12px 'Inter', sans-serif;
+            font: 600 12px var(--font-sans);
             color: var(--ink-soft);
             cursor: pointer;
             letter-spacing: 0.02em;
@@ -330,7 +343,7 @@
             padding: 8px 12px;
             color: var(--ink-soft);
             cursor: pointer;
-            font: 500 12px 'Inter', sans-serif;
+            font: 500 12px var(--font-sans);
             display: inline-flex; align-items: center; gap: 6px;
             transition: background 0.15s, color 0.15s;
         }
@@ -358,7 +371,7 @@
             color: var(--cherry);
             text-decoration: underline;
             cursor: pointer;
-            font: 500 12px 'Inter', sans-serif;
+            font: 500 12px var(--font-sans);
             padding: 0;
         }
 
@@ -377,7 +390,7 @@
         }
         .cat-hdr:hover { background: #EAF1EC; }
         .cat-title {
-            font: 700 13px 'Inter', sans-serif;
+            font: 700 13px var(--font-sans);
             color: var(--green-dk);
             letter-spacing: 0.02em;
             display: flex; align-items: center; gap: 8px;
@@ -424,7 +437,7 @@
         .item:last-child { border-bottom: none; }
         .item:hover { background: #FAFBFA; }
         .item .name {
-            font: 600 14px 'Inter', sans-serif;
+            font: 600 14px var(--font-sans);
             color: var(--ink);
             line-height: 1.25;
             overflow-wrap: anywhere;
@@ -444,7 +457,7 @@
             font-style: normal;
         }
         .item .btls {
-            font: 700 16px 'Inter', sans-serif;
+            font: 700 16px var(--font-sans);
             color: var(--cherry);
             text-align: center;
             min-width: 48px;
@@ -485,7 +498,7 @@
             transform: translateY(-1px);
         }
         .card .name {
-            font: 600 14px 'Inter', sans-serif;
+            font: 600 14px var(--font-sans);
             color: var(--ink);
             line-height: 1.25;
             padding-right: 44px;
@@ -511,7 +524,7 @@
             color: var(--cherry-dk);
             border: 1px solid #F7D3D8;
             border-radius: 999px;
-            font: 700 12px 'Inter', sans-serif;
+            font: 700 12px var(--font-sans);
             padding: 2px 10px;
             min-width: 36px;
             text-align: center;
@@ -528,8 +541,7 @@
             border-radius: 6px;
             margin: 16px 0;
         }
-        .empty i { font-size: 28px; color: var(--green); margin-bottom: 10px; display: block; }
-        .empty h3 { font: 600 16px 'Inter', sans-serif; color: var(--green-dk); margin-bottom: 4px; }
+        .empty h3 { font: 600 16px var(--font-sans); color: var(--green-dk); margin-bottom: 4px; }
         .empty p { font-size: 13px; }
         .loading {
             text-align: center;
@@ -559,7 +571,178 @@
             text-underline-offset: 2px;
         }
         .contact a:hover { color: var(--green); }
-        .contact i { margin-right: 4px; }
+
+        .hdr-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        #print-sheet { display: none; }
+
+        /* ── Print ─────────────────────────────────── */
+        @media print {
+            @page { margin: 0.6in; }
+            html, body { background: #fff; }
+            body { font-size: 11pt; color: #000; }
+            .wrap { max-width: none; padding: 0; }
+            #locker { display: none !important; } /* landing is already hidden inline when a locker is open */
+            #print-sheet { display: block !important; }
+            .ps-hdr {
+                border-bottom: 2px solid var(--green);
+                padding-bottom: 8px;
+                margin-bottom: 14px;
+                display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+            }
+            .ps-hdr h1 {
+                font-family: var(--font-serif);
+                font-weight: 600; font-size: 22pt; color: var(--green-dk); line-height: 1.1;
+            }
+            .ps-hdr .ps-kicker {
+                font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: #555;
+            }
+            .ps-meta { text-align: right; font-size: 9pt; color: #333; line-height: 1.5; }
+            .ps-summary { font-size: 10pt; margin-bottom: 12px; }
+            .ps-summary strong { color: var(--green-dk); }
+            .ps-cat {
+                font: 700 10.5pt var(--font-sans); color: var(--green-dk);
+                margin: 14px 0 4px; break-after: avoid;
+            }
+            .ps-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+            .ps-table th {
+                text-align: left; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase;
+                color: #555; border-bottom: 1px solid #999; padding: 3px 6px;
+            }
+            .ps-table td { border-bottom: 1px solid #ddd; padding: 4px 6px; vertical-align: top; }
+            .ps-table tr { break-inside: avoid; }
+            .ps-table .num { text-align: right; width: 60px; font-variant-numeric: tabular-nums; }
+            .ps-table .yr  { width: 60px; font-variant-numeric: tabular-nums; }
+            .ps-foot { margin-top: 18px; font-size: 8.5pt; color: #555; }
+        }
+
+        /* ── CHCC Design System layer ────────────────
+           Square corners, no shadows or gradients, sandstone hairlines,
+           Montserrat for everything, Cormorant Garamond italic for accents. */
+        body, button, input { font-family: var(--font-sans) !important; }
+        .landing-card, #minput, #mbtn, #merror, #matches-list, .hdr, .hdr::after, .back, .stat,
+        .search input, .seg, .seg button, .view-toggle, .cat-hdr, .items, .card, .card .btls,
+        .empty, .section.collapsed .cat-hdr { border-radius: 0 !important; }
+        .landing-card, #matches-list, .card, .card:hover, .seg button.active { box-shadow: none !important; }
+        .card:hover { transform: none; border-color: var(--sandstone); }
+
+        :focus-visible { outline: 2px solid var(--prussian) !important; outline-offset: 2px; }
+        #minput:focus, .search input:focus { box-shadow: none; border-color: var(--evergreen); }
+
+        /* Landing */
+        .landing-card { border: 1px solid var(--sandstone); border-top: 4px solid var(--evergreen); padding: 48px 32px 32px; }
+        .landing-icon { border-radius: 0; background: transparent; border: none; color: var(--evergreen); }
+        .landing-card h1 {
+            font-family: var(--font-sans); font-weight: 700; font-size: 30px; line-height: 1.15;
+            color: var(--evergreen); letter-spacing: 0;
+        }
+        .landing-card h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 1.16em; }
+        .landing-card .sub { color: var(--rock-granite); font-size: 14px; letter-spacing: 0; }
+        #mbtn { background: var(--alpine-red); font-weight: 700; letter-spacing: 0.02em; }   /* the one primary action */
+        #mbtn:hover { background: #c3142f; }
+        #mbtn:disabled { background: var(--sandstone); color: var(--rock-granite); }
+        #merror { background: #fff; border: 1px solid var(--alpine-red); color: var(--alpine-red); font-weight: 700; }
+
+        /* Locker header: solid Evergreen band */
+        .hdr { background: var(--evergreen); padding: 24px; }
+        .hdr::after { display: none; }
+        .hdr-title h2 { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 32px; color: var(--snowcap); }
+        .hdr-title .mem { font-weight: 800; font-size: 11px; letter-spacing: 0.12em; color: var(--snowcap); }
+        .back { background: transparent; border: 1px solid rgba(245,247,246,0.7); color: var(--snowcap); font-weight: 700; }
+        .back:hover { background: rgba(245,247,246,0.12); }
+        .stat { background: transparent; border: 1px solid rgba(245,247,246,0.55); color: var(--snowcap); font-weight: 500; }
+        .stat.total { background: var(--snowcap); border-color: var(--snowcap); color: var(--evergreen); font-weight: 700; }
+
+        /* Toolbar */
+        .toolbar { background: rgba(245,247,246,0.97); border-bottom: 1px solid var(--sandstone); }
+        .search input { border-color: var(--sandstone); }
+        .seg { background: #fff; border-color: var(--sandstone); }
+        .seg button { font-weight: 700; color: var(--rock-granite); }
+        .seg button.active { background: var(--evergreen); }
+        .seg button[data-type="White"] .dot { background: var(--aspen-gold); border: none; }
+        .seg button[data-type="Other"] .dot { background: var(--tree-bark); }
+        .view-toggle { border-color: var(--sandstone); }
+        .view-toggle button { font-weight: 700; color: var(--rock-granite); }
+        .view-toggle button + button { border-left-color: var(--sandstone); }
+        .view-toggle button:hover { background: var(--snowcap); color: var(--evergreen); }
+        .view-toggle button.active { background: var(--evergreen); color: #fff; }
+        .meta { color: var(--rock-granite); }
+        .meta strong { color: var(--evergreen); font-weight: 700; }
+        .meta .clear-all { color: var(--prussian); font-weight: 700; }
+
+        /* Category = sandstone section tab with Tree Bark ExtraBold caps */
+        .section { margin-top: 24px; }
+        .cat-hdr { background: var(--sandstone); border: 1px solid var(--sandstone); padding: 10px 16px; }
+        .cat-hdr:hover { background: #cfc4b7; }
+        .cat-title, .cat-title em, .cat-meta { color: var(--tree-bark); }
+        .cat-title { font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+        .cat-title em { font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 1; }
+        .cat-title[data-cat="White"] .dot { background: var(--aspen-gold); border: none; }
+        .cat-title[data-cat="Other"] .dot { background: var(--tree-bark); }
+        .cat-meta { font-weight: 700; }
+        .items { border-color: var(--sandstone); }
+        .section.collapsed .cat-hdr { border-bottom: 1px solid var(--sandstone); }
+
+        /* Rows and cards: counts in Evergreen, red kept for action only */
+        .item { padding: 14px 16px; }
+        .item:hover { background: var(--snowcap); }
+        .item .name, .card .name { font-weight: 700; color: var(--rock-granite); }
+        .item .sub, .card .sub { color: var(--ink-soft); }
+        .item .sub em, .card .sub em { font-family: var(--font-serif); font-size: 1.15em; font-weight: 600; }
+        .item .sub .yr, .card .sub .yr { color: var(--rock-granite); font-weight: 700; }
+        .item .btls { color: var(--evergreen); font-weight: 700; font-size: 18px; }
+        .item .btls small { color: var(--ink-soft); font-weight: 800; font-size: 10px; }
+        .card { border-color: var(--sandstone); border-left-width: 3px; }
+        .card[data-type="White"] { border-left-color: var(--aspen-gold); }
+        .card[data-type="Other"] { border-left-color: var(--tree-bark); }
+        .card .btls { background: #fff; color: var(--evergreen); border: 1px solid var(--evergreen); }
+
+        .empty { border-color: var(--sandstone); }
+        .empty h3 { color: var(--evergreen); font-weight: 700; }
+        .loader { border-color: var(--sandstone); border-top-color: var(--evergreen); }
+
+        /* Links: underlined, Prussian Blue (Alpine Sky fails as text on light grounds) */
+        .contact { color: var(--rock-granite); }
+        .contact a { color: var(--prussian); font-weight: 700; }
+        .contact a:hover { color: var(--evergreen); }
+
+        .site-foot {
+            margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--sandstone);
+            text-align: center; font-size: 12px; font-weight: 500; line-height: 1.6; color: var(--ink-soft);
+        }
+
+        /* Print sheet in brand: DataTable look */
+        @media print {
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .site-foot { display: none; }
+            .ps-hdr { border-bottom: 2px solid var(--evergreen); }
+            .ps-hdr h1 { font-family: var(--font-sans); font-weight: 700; font-size: 20pt; color: var(--evergreen); }
+            .ps-hdr h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 1.16em; }
+            .ps-hdr .ps-kicker { font-weight: 800; color: var(--tree-bark); }
+            .ps-meta, .ps-summary, .ps-foot { color: var(--rock-granite); }
+            .ps-cat {
+                background: var(--sandstone); color: var(--tree-bark);
+                font: 800 8.5pt var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+                padding: 5px 8px; margin: 16px 0 0;
+            }
+            .ps-table th { background: var(--evergreen); color: #fff; font-weight: 700; border: none; }
+            .ps-table td { color: var(--rock-granite); border-bottom: 1px solid var(--sandstone); }
+            .ps-table tbody tr:nth-child(even) td { background: var(--snowcap); }
+            .ps-foot { border-top: 1px solid var(--sandstone); padding-top: 6px; }
+        }
+
+        /* Icons: single-weight line SVGs, sized by font-size, colored by text color */
+        .ic {
+            width: 1em; height: 1em; flex: none;
+            fill: none; stroke: currentColor; stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round;
+            vertical-align: -0.125em;
+        }
+        .landing-icon { width: 72px; height: 72px; margin-bottom: 12px; }
+        .landing-icon .ic { width: 56px; height: 56px; stroke-width: 1.3; }
+        .empty .ic { width: 28px; height: 28px; color: var(--evergreen); margin: 0 auto 10px; display: block; }
+        .search .ic-l { width: 16px; height: 16px; }
+        .contact .ic { margin-right: 4px; }
+        #mbtn .ic { width: 16px; height: 16px; }
 
         /* ── Responsive ────────────────────────────── */
         @media (max-width: 640px) {
@@ -585,12 +768,27 @@
 </head>
 <body>
 
+<!-- Line icons (inline SVG sprite; replaces Font Awesome) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8 2h8l-.6 6.2A3.4 3.4 0 0 1 12 11.3a3.4 3.4 0 0 1-3.4-3.1L8 2Z"/><path d="M12 11.3V21"/><path d="M8 21h8"/><path d="M8.4 6h7.2"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M10.5 2v4.2c0 .9-.5 1.7-1.2 2.2A4 4 0 0 0 7.5 11.7V20a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-8.3a4 4 0 0 0-1.8-3.3 2.6 2.6 0 0 1-1.2-2.2V2"/><path d="M7.5 14h9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12"/><path d="M9 12h12"/><path d="M9 18h12"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16"/><path d="m2 6 10 7 10-7"/></symbol>
+</svg>
+
 <div class="wrap">
 
     <!-- Landing -->
     <div id="landing">
         <div class="landing-card">
-            <div class="landing-icon"><i class="fas fa-wine-glass-alt"></i></div>
+            <div class="landing-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-glass"/></svg></div>
             <h1>Wine Society Lockers</h1>
             <p class="sub">Enter your member number to view your locker inventory</p>
             <form id="mform" autocomplete="off">
@@ -599,7 +797,7 @@
                        autocorrect="off" autocapitalize="off" spellcheck="false">
                 <div id="matches-list"></div>
                 <button type="submit" id="mbtn">
-                    View My Locker &nbsp;<i class="fas fa-arrow-right"></i>
+                    View My Locker &nbsp;<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
                 </button>
                 <div id="merror"></div>
                 <p class="hint" id="loading-hint">Loading directory data...</p>
@@ -618,17 +816,20 @@
                     <h2 id="m-name"></h2>
                     <div class="mem" id="m-sub">Wine Locker</div>
                 </div>
-                <button class="back" id="back"><i class="fas fa-chevron-left"></i> All Lockers</button>
+                <div class="hdr-actions">
+                    <button class="back" id="print-btn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-print"/></svg> Print my locker</button>
+                    <button class="back" id="back" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg> All Lockers</button>
+                </div>
             </div>
             <div class="hdr-stats" id="m-stats"></div>
         </div>
 
         <div class="toolbar">
             <div class="search" id="search-wrap">
-                <i class="fas fa-magnifying-glass ic-l"></i>
+                <svg class="ic ic-l" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
                 <input id="s" type="text"
                        placeholder="Search by wine, varietal, year..." autocomplete="off">
-                <button class="clr" id="sc" aria-label="Clear"><i class="fas fa-times"></i></button>
+                <button class="clr" id="sc" aria-label="Clear"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
             </div>
             <div class="tb-row">
                 <div class="seg" id="seg">
@@ -639,10 +840,10 @@
                 </div>
                 <div class="view-toggle" role="tablist" aria-label="View">
                     <button class="active" data-view="list" title="List">
-                        <i class="fas fa-list-ul"></i><span>&nbsp;List</span>
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>&nbsp;List</span>
                     </button>
                     <button data-view="grid" title="Grid">
-                        <i class="fas fa-table-cells-large"></i><span>&nbsp;Grid</span>
+                        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>&nbsp;Grid</span>
                     </button>
                 </div>
 
@@ -654,11 +855,18 @@
         <div id="content"></div>
 
         <p class="contact">
-            <i class="fas fa-envelope"></i>
+            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
             Want a bottle pulled or have a question? Email
             <a id="contact-link" href="mailto:zcoffill@chcc.com?subject=Wine%20Locker%20Request">Zachary Coffill</a>
         </p>
     </div>
+
+    <footer class="site-foot">
+        Cherry Hills Country Club &nbsp;|&nbsp; 4125 S. University Blvd. &nbsp;|&nbsp; Cherry Hills Village, CO 80113 &nbsp;|&nbsp; chcc.com
+    </footer>
+
+    <!-- Print-only sheet (filled just before printing) -->
+    <div id="print-sheet" aria-hidden="true"></div>
 
 </div>
 
@@ -690,6 +898,8 @@ document.addEventListener('DOMContentLoaded', function () {
     let wineData      = [];   // directory entries
     let varietalTypeMap = {};
     let currentWines  = [];   // wines for currently open locker
+    let currentEntry  = null; // directory row for currently open locker
+    let currentAsOf   = null; // Last-Modified of the locker data file, if the server sends it
     const state = { search: '', type: 'All', view: 'list', collapsed: new Set() };
 
     // ── Varietal → type mapping ───────────────────────
@@ -751,7 +961,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => { loadingHint.style.display = 'none'; }, 2000);
         minput.disabled = false;
         mbtn.disabled = false;
-        mbtn.innerHTML = 'View My Locker &nbsp;<i class="fas fa-arrow-right"></i>';
+        mbtn.innerHTML = 'View My Locker &nbsp;<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>';
         minput.focus();
     }).catch(err => {
         loadingHint.textContent = 'Could not load directory: ' + err.message;
@@ -797,6 +1007,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // ── Open a locker ─────────────────────────────────
     function openLocker(lockerEntry) {
         const name = lockerEntry['Sheet Name'] || 'Unknown';
+        currentEntry = lockerEntry;
+        currentAsOf  = null;
         mNameEl.textContent = name;
         mSubEl.textContent  = 'Wine Locker';
         document.getElementById('contact-link').href =
@@ -817,6 +1029,8 @@ document.addEventListener('DOMContentLoaded', function () {
         fetch(`Table_${formattedName}.json`)
             .then(r => {
                 if (!r.ok) throw new Error(`Could not load data for ${name}.`);
+                const lm = r.headers.get('Last-Modified');
+                if (lm && !isNaN(Date.parse(lm))) currentAsOf = new Date(lm);
                 return r.json();
             })
             .then(data => {
@@ -826,7 +1040,7 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(err => {
                 contentEl.innerHTML = `<div class="empty">
-                    <i class="fas fa-wine-glass"></i>
+                    <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-glass"/></svg>
                     <h3>Couldn't load locker</h3>
                     <p>${esc(err.message)}</p>
                 </div>`;
@@ -845,18 +1059,73 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelector('[data-c="Other"]').textContent = '(' + others + ')';
 
         mStatsEl.innerHTML = [
-            `<div class="stat total"><i class="fas fa-wine-bottle"></i> ${total} bottle${total===1?'':'s'}</div>`,
+            `<div class="stat total"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bottle"/></svg> ${total} bottle${total===1?'':'s'}</div>`,
             reds   ? `<div class="stat"><span class="dot" style="background:#F5A3AE"></span>${reds} Red</div>`   : '',
             whites ? `<div class="stat"><span class="dot" style="background:#EBD9A0"></span>${whites} White</div>` : '',
             others ? `<div class="stat"><span class="dot" style="background:#D8BD9E"></span>${others} Other</div>` : ''
         ].filter(Boolean).join('');
     }
 
+    // ── Print my locker ───────────────────────────────
+    // Always prints the whole locker (ignores search, filter and collapsed sections).
+    const printSheet = document.getElementById('print-sheet');
+    const fmtDate = d => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+    function buildPrintSheet() {
+        if (!currentEntry || !currentWines.length) { printSheet.innerHTML = ''; return; }
+        const name  = currentEntry['Sheet Name'] || '';
+        const bin   = (currentEntry.binn || '').trim();
+        const total = currentWines.reduce((s,w) => s + w.bottles, 0);
+        const sorted = [...currentWines].sort((a,b) => a.name.localeCompare(b.name));
+
+        const sections = ['Red','White','Other'].map(cat => {
+            const ws = sorted.filter(w => w.type === cat);
+            if (!ws.length) return '';
+            const bt = ws.reduce((s,w) => s + w.bottles, 0);
+            const label = cat === 'Other' ? 'Sparkling &amp; Other' : cat + ' Wines';
+            return `<div class="ps-cat">${label} &middot; ${bt} bottle${bt===1?'':'s'}</div>
+                <table class="ps-table">
+                    <thead><tr><th>Wine</th><th>Varietal</th><th class="yr">Vintage</th><th class="num">Bottles</th></tr></thead>
+                    <tbody>${ws.map(w => `<tr>
+                        <td>${esc(w.name)}</td>
+                        <td>${esc(w.varietal)}</td>
+                        <td class="yr">${w.year ? esc(w.year) : '&ndash;'}</td>
+                        <td class="num">${w.bottles}</td>
+                    </tr>`).join('')}</tbody>
+                </table>`;
+        }).join('');
+
+        printSheet.innerHTML = `
+            <div class="ps-hdr">
+                <div>
+                    <div class="ps-kicker">Cherry Hills Country Club &middot; Wine Society</div>
+                    <h1>${esc(name)} &ndash; Wine Locker</h1>
+                </div>
+                <div class="ps-meta">
+                    ${bin ? `Bin: <strong>${esc(bin)}</strong><br>` : ''}
+                    ${currentAsOf ? `Inventory as of ${fmtDate(currentAsOf)}<br>` : ''}
+                    Printed ${fmtDate(new Date())}
+                </div>
+            </div>
+            <div class="ps-summary"><strong>${total}</strong> bottle${total===1?'':'s'} &middot; ${currentWines.length} label${currentWines.length===1?'':'s'}</div>
+            ${sections}
+            <div class="ps-foot">Questions or want a bottle pulled? Email Zachary Coffill, zcoffill@chcc.com</div>`;
+    }
+
+    document.getElementById('print-btn').addEventListener('click', () => {
+        buildPrintSheet();
+        window.print();
+    });
+    // Also covers Ctrl+P / the browser's own Print menu
+    window.addEventListener('beforeprint', buildPrintSheet);
+
     // ── Back to landing ───────────────────────────────
     backBtn.addEventListener('click', () => {
         lockerEl.style.display = 'none';
         landing.style.display  = '';
         currentWines = [];
+        currentEntry = null;
+        printSheet.innerHTML = '';
         minput.value = '';
         matchesList.style.display = 'none';
         clearError();
@@ -932,7 +1201,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!f.length) {
             contentEl.innerHTML = `<div class="empty">
-                <i class="fas fa-wine-glass"></i>
+                <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-glass"/></svg>
                 <h3>No wines match</h3>
                 <p>Try clearing your search or filter.</p>
             </div>`;
@@ -974,7 +1243,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <span class="dot"></span>${label}
                         <em>– ${bt} total</em>
                     </div>
-                    <div class="cat-meta">${ws.length} label${ws.length===1?'':'s'} <i class="fas fa-chevron-down chev"></i></div>
+                    <div class="cat-meta">${ws.length} label${ws.length===1?'':'s'} <svg class="ic chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></div>
                 </div>
                 <div class="items">${body}</div>
             </div>`;

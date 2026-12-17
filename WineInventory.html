@@ -637,8 +637,8 @@
         }
         .landing-card h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 1.16em; }
         .landing-card .sub { color: var(--rock-granite); font-size: 14px; letter-spacing: 0; }
-        #mbtn { background: var(--alpine-red); font-weight: 700; letter-spacing: 0.02em; }   /* the one primary action */
-        #mbtn:hover { background: #c3142f; }
+        #mbtn { background: var(--evergreen); font-weight: 700; letter-spacing: 0.02em; }
+        #mbtn:hover { background: #00552c; }
         #mbtn:disabled { background: var(--sandstone); color: var(--rock-granite); }
         #merror { background: #fff; border: 1px solid var(--alpine-red); color: var(--alpine-red); font-weight: 700; }
 
@@ -726,6 +726,12 @@
             }
             .ps-table th { background: var(--evergreen); color: #fff; font-weight: 700; border: none; }
             .ps-table td { color: var(--rock-granite); border-bottom: 1px solid var(--sandstone); }
+            /* Same column widths in every section so Red/White/Other line up */
+            .ps-table { table-layout: fixed; }
+            .ps-table th:nth-child(1) { width: 52%; }
+            .ps-table th:nth-child(2) { width: 26%; }
+            .ps-table th:nth-child(3), .ps-table th:nth-child(4) { width: 11%; }
+            .ps-table td { overflow-wrap: anywhere; }
             .ps-table tbody tr:nth-child(even) td { background: var(--snowcap); }
             .ps-foot { border-top: 1px solid var(--sandstone); padding-top: 6px; }
         }
@@ -1012,7 +1018,8 @@ document.addEventListener('DOMContentLoaded', function () {
         mNameEl.textContent = name;
         mSubEl.textContent  = 'Wine Locker';
         document.getElementById('contact-link').href =
-            'mailto:zcoffill@chcc.com?subject=' + encodeURIComponent('Wine Locker Request - ' + name);
+            'mailto:zcoffill@chcc.com?subject=' + encodeURIComponent('Wine Locker Request - ' +
+                ((lockerEntry['Mem_x0023_'] || '').trim() ? lockerEntry['Mem_x0023_'].trim() + '-000' : name));
         mStatsEl.innerHTML  = '';
         contentEl.innerHTML = '<div class="loading"><div class="loader"></div><p>Loading inventory…</p></div>';
         metaEl.innerHTML    = '';
@@ -1074,7 +1081,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function buildPrintSheet() {
         if (!currentEntry || !currentWines.length) { printSheet.innerHTML = ''; return; }
         const name  = currentEntry['Sheet Name'] || '';
-        const bin   = (currentEntry.binn || '').trim();
         const total = currentWines.reduce((s,w) => s + w.bottles, 0);
         const sorted = [...currentWines].sort((a,b) => a.name.localeCompare(b.name));
 
@@ -1102,7 +1108,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     <h1>${esc(name)} &ndash; Wine Locker</h1>
                 </div>
                 <div class="ps-meta">
-                    ${bin ? `Bin: <strong>${esc(bin)}</strong><br>` : ''}
                     ${currentAsOf ? `Inventory as of ${fmtDate(currentAsOf)}<br>` : ''}
                     Printed ${fmtDate(new Date())}
                 </div>

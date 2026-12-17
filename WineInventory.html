@@ -803,7 +803,7 @@
                 <p class="hint" id="loading-hint">Loading directory data...</p>
             </form>
             <p class="contact">
-                Questions? Email <a href="mailto:zcoffill@chcc.com?subject=Wine%20Locker%20Question">Zachary Coffill</a>
+                Questions? Email <a href="mailto:jhaselhorst@chcc.com?subject=Wine%20Locker%20Question">Jake Haselhorst</a>
             </p>
         </div>
     </div>
@@ -857,7 +857,7 @@
         <p class="contact">
             <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
             Want a bottle pulled or have a question? Email
-            <a id="contact-link" href="mailto:zcoffill@chcc.com?subject=Wine%20Locker%20Request">Zachary Coffill</a>
+            <a id="contact-link" href="mailto:jhaselhorst@chcc.com?subject=Wine%20Locker%20Request">Jake Haselhorst</a>
         </p>
     </div>
 
@@ -1008,7 +1008,7 @@ document.addEventListener('DOMContentLoaded', function () {
         mNameEl.textContent = name;
         mSubEl.textContent  = 'Wine Locker';
         document.getElementById('contact-link').href =
-            'mailto:zcoffill@chcc.com?subject=' + encodeURIComponent('Wine Locker Request - ' +
+            'mailto:jhaselhorst@chcc.com?subject=' + encodeURIComponent('Wine Locker Request - ' +
                 ((lockerEntry['Mem_x0023_'] || '').trim() ? lockerEntry['Mem_x0023_'].trim() + '-000' : name));
         mStatsEl.innerHTML  = '';
         contentEl.innerHTML = '<div class="loading"><div class="loader"></div><p>Loading inventory…</p></div>';
@@ -1104,7 +1104,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
             <div class="ps-summary"><strong>${total}</strong> bottle${total===1?'':'s'} &middot; ${currentWines.length} label${currentWines.length===1?'':'s'}</div>
             ${sections}
-            <div class="ps-foot">Questions or want a bottle pulled? Email Zachary Coffill, zcoffill@chcc.com</div>`;
+            <div class="ps-foot">Questions or want a bottle pulled? Email Jake Haselhorst, jhaselhorst@chcc.com</div>`;
     }
 
     document.getElementById('print-btn').addEventListener('click', () => {
